@@ -17,11 +17,27 @@ class Program
         };
         WypiszNaglowek("Raport zadania 1:");
         WypiszDane(zlotoWTurach);
+
+        Console.WriteLine();
+
         Console.WriteLine($"Suma: {ObliczSume(zlotoWTurach)}");
         Console.WriteLine($"Średnia: {ObliczSrednia(zlotoWTurach)}");
         Console.WriteLine($"Średnia: {ZnajdzMaksimum(zlotoWTurach)}");
+
+        Console.WriteLine();
+
         WypiszNaglowek("Mapa (3x4)");
         WypiszDane(mapa);
+
+        Console.WriteLine();
+
+        WypiszNaglowek("Sortowanie bąbelkowe:");
+        int[] kopiaZlota = KopiujTablice(zlotoWTurach);
+        Console.Write("Przed sortowaniem: ");
+        WypiszDane(kopiaZlota);
+        SortowanieBabelkowe(kopiaZlota);
+        Console.Write("Po sortowaniu: ");
+        WypiszDane(kopiaZlota);
     }
 
     static void WypiszNaglowek(string tekst) 
@@ -79,5 +95,32 @@ class Program
         Console.WriteLine();
         }
         
+    }
+
+    static int[] KopiujTablice(int[] dane)
+    {
+        int[] kopia = new int[dane.Length];
+        for (int i = 0; i < dane.Length; i++)
+        {
+            kopia[i] = dane[i];
+        }
+        return kopia;
+    }
+    
+    static void SortowanieBabelkowe(int[] dane)
+    {
+        int n = dane.Length;
+        for (int i = 0; i < n - 1; i++)
+        {
+            for (int j = 0; j < n - i - 1; j++)
+            {
+                if (dane[j] > dane[j + 1])
+                {
+                    int wartosc = dane[j];
+                    dane[j] = dane[j + 1];
+                    dane[j + 1] = wartosc;
+                }
+            }
+        }
     }
 }
