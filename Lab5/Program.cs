@@ -1,16 +1,27 @@
-﻿namespace Lab5;
+﻿using System.Globalization;
+
+namespace Lab5;
 
 class Program
 {
     static void Main(string[] args)
     {
         int[] zlotoWTurach = { 34, 12, 78, 5, 91, 23, 45, 67, 10, 56 };
+        int[,] mapa =
+        {
+            { 5, 0, 12, 3 },
 
+            { 8, 15, 2, 0 },
+
+            { 4, 7, 20, 6 }
+        };
         WypiszNaglowek("Raport zadania 1:");
         WypiszDane(zlotoWTurach);
         Console.WriteLine($"Suma: {ObliczSume(zlotoWTurach)}");
         Console.WriteLine($"Średnia: {ObliczSrednia(zlotoWTurach)}");
         Console.WriteLine($"Średnia: {ZnajdzMaksimum(zlotoWTurach)}");
+        WypiszNaglowek("Mapa (3x4)");
+        WypiszDane(mapa);
     }
 
     static void WypiszNaglowek(string tekst) 
@@ -56,4 +67,17 @@ class Program
         return max;
     }
 
+    static void WypiszDane(int[,] dane)
+    {
+
+        for (int i = 0; i < dane.GetLength(0); i++)
+        {
+            for (int j = 0; j < dane.GetLength(1); j++)
+            {
+                Console.Write(dane[i, j] + "\t");
+            }
+        Console.WriteLine();
+        }
+        
+    }
 }
